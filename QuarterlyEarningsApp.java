@@ -7,6 +7,7 @@ import java.awt.HeadlessException;
 import java.awt.Toolkit;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.text.NumberFormat;
@@ -25,6 +26,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.JTree;
+import javax.swing.KeyStroke;
 import javax.swing.RowSorter;
 import javax.swing.SortOrder;
 import javax.swing.SwingConstants;
@@ -72,7 +74,7 @@ public class QuarterlyEarningsApp extends JFrame {
         });
         companyTree.addTreeSelectionListener(e -> {
             DefaultMutableTreeNode selectedNode = (DefaultMutableTreeNode) companyTree.getLastSelectedPathComponent();
-            if (selectedNode != null && selectedNode.isLeaf()) {
+            if (selectedNode != null && selectedNode.isLeaf() && !selectedNode.isRoot()) {
                 selectRowInTable(selectedNode);
             }
         });
@@ -124,6 +126,14 @@ public class QuarterlyEarningsApp extends JFrame {
         saveItem.addActionListener(event -> saveFile());
         saveAsItem.addActionListener(event -> saveFileAs());
         exitItem.addActionListener(event -> dispose());
+        newItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        openItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        saveItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        // We must use the non-short-circuit logical OR operator when combining key masks because we must evaluate both operands
+        // Because KeyStroke.getKeyStroke() expects an integer mask, the bitwise OR operator is used to combine them. 
+        // Using a bitwise ADD operator would result in a value that is not a valid key mask which can lead to bugs or unexpected key stroke mappings.
+        saveAsItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S,
+            Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | KeyEvent.SHIFT_DOWN_MASK));
         fileMenu.add(newItem);
         fileMenu.add(openItem);
         fileMenu.addSeparator();
@@ -150,6 +160,14 @@ public class QuarterlyEarningsApp extends JFrame {
         addItem.addActionListener(event -> addCompany());
         editItem.addActionListener(event -> editSelectedCompany());
         deleteItem.addActionListener(event -> deleteSelectedCompanies());
+        undoItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        redoItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Y, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        cutItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_X, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        copyItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        pasteItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_V, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
+        addItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | KeyEvent.ALT_DOWN_MASK));
+        editItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | KeyEvent.ALT_DOWN_MASK));
+        deleteItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_D, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | KeyEvent.ALT_DOWN_MASK));
         editMenu.add(undoItem);
         editMenu.add(redoItem);
         editMenu.addSeparator();

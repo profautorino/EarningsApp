@@ -9,11 +9,7 @@ import javax.swing.SwingUtilities;
  * by invoking {@link #main(String[])}.
  */
 public class Main {
-    /**
-     * Creates an empty earnings model and opens the application window.
-     *
-     * @param args command-line arguments; currently unused
-     */
+    // Creates an empty earnings model and opens the application window.
     public static void main(String[] args) {
         List<CompanyEarnings> initData = new ArrayList<>();
 
