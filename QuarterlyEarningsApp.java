@@ -129,8 +129,8 @@ public class QuarterlyEarningsApp extends JFrame {
         newItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
         openItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_O, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
         saveItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-        // We must use the non-short-circuit logical OR operator when combining key masks because we must evaluate both operands
-        // Because KeyStroke.getKeyStroke() expects an integer mask, the bitwise OR operator is used to combine them. 
+        // We must use the non-short-circuit logical OR operator when combining key masks because we must evaluate both operands.
+        // KeyStroke.getKeyStroke() expects an integer mask and the bitwise OR operator is used to combine multiple integer masks. 
         // Using a bitwise ADD operator would result in a value that is not a valid key mask which can lead to bugs or unexpected key stroke mappings.
         saveAsItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S,
             Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | KeyEvent.SHIFT_DOWN_MASK));
