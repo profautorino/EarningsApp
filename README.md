@@ -16,6 +16,10 @@ open, save, or save as a CSV file. The **Edit** menu provides undo/redo,
 clipboard actions, and company add/edit/delete commands. The **View** menu
 provides earnings display scales and sorting options.
 
+On macOS, the menu bar is displayed in the system menu bar; on Linux, it
+appears in the application window. The application window is titled
+**Quarterly Earnings**.
+
 ## CSV format
 
 Each record contains six fields in this order: company name, sector, Q1

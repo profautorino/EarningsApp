@@ -55,7 +55,7 @@ public class QuarterlyEarningsApp extends JFrame {
         this.earningsModel = model;
         this.treeModel = new CompanyTreeModel(model, "All Companies");
 
-        setTitle("Corporate Quarterly Earnings");
+        setTitle("Quarterly Earnings");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1200, 600);
         setLocationRelativeTo(null);

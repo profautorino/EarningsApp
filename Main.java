@@ -11,6 +11,11 @@ import javax.swing.SwingUtilities;
 public class Main {
     // Creates an empty earnings model and opens the application window.
     public static void main(String[] args) {
+        if (System.getProperty("os.name").startsWith("Mac")) {
+            System.setProperty("apple.laf.useScreenMenuBar", "true");
+            System.setProperty("apple.awt.application.name", "Quarterly Earnings");
+        }
+
         List<CompanyEarnings> initData = new ArrayList<>();
 
         SwingUtilities.invokeLater(() -> {
