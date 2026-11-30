@@ -216,10 +216,11 @@ public class QuarterlyEarningsApp extends JFrame {
         JMenuItem item = new JMenuItem(title);
         item.addActionListener(event -> {
             earningsModel.sortByColumn(modelColumn);
-            if (earningsTable.getRowSorter() instanceof TableRowSorter<?>) {
-                TableRowSorter<?> sorter = (TableRowSorter<?>) earningsTable.getRowSorter();
-                sorter.setSortKeys(List.of(new RowSorter.SortKey(modelColumn, SortOrder.ASCENDING)));
-            }
+            TableRowSorter<?> sorter = (TableRowSorter<?>) earningsTable.getRowSorter();
+                if (sorter.getSortKeys().equals(
+                    List.of(new RowSorter.SortKey(modelColumn, SortOrder.DESCENDING))))
+                        sorter.setSortKeys(List.of(new RowSorter.SortKey(modelColumn, SortOrder.ASCENDING)));
+                        else sorter.setSortKeys(List.of(new RowSorter.SortKey(modelColumn, SortOrder.DESCENDING)));
         });
         menu.add(item);
     }
