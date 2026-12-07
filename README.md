@@ -50,6 +50,9 @@ yearly-total column. It also maintains undo and redo history.
   quarterly value changes.
 - `getCompanyAt()` returns a record at a model row; `getCompanies()` returns
   an immutable list snapshot.
+- `getRowIndexByCompanyEarnings()` and `getRowIndexByCompanyName()` find a
+  record's model row by record or company name, respectively, and return `-1`
+  when no match is found. Name lookup returns the first matching row.
 - `addCompany()`, `setCompanyAt()`, `removeCompanies()`, and
   `replaceCompanies()` add, replace, remove, or replace the model's records.
 - `sortByColumn()` sorts records in ascending order by a table column.
@@ -66,7 +69,9 @@ The Swing tree model that groups company names under sector nodes. Its
 constructor populates the tree from an `EarningsTableModel`.
 `updateCompanyName()` updates an existing company label, `refresh()` rebuilds
 the tree after model changes, and `populateCompanyTree()` creates sector and
-company nodes from the current records.
+company nodes from the current records. `getCompanyEarningsFromNode()` casts
+a node's user object to `CompanyEarnings`; note that the tree currently stores
+company names as strings in its company nodes.
 
 ### `CsvIO.java` — CsvIO
 
@@ -80,7 +85,10 @@ and formatting.
 ### `QuarterlyEarningsApp.java` — QuarterlyEarningsApp
 
 The main Swing window. Its constructor assembles the table, sector tree,
-header, menus, and model-change listener.
+header, menus, and listeners. The model-change listener refreshes the tree
+when records or sectors change and updates a company node when its name
+changes. The tree-selection listener selects the corresponding table row when
+a company leaf is selected, while ignoring sector and root nodes.
 
 - `createMenuBar()` builds the File, Edit, and View menus; `addSortItem()`
   adds a column-sorting command.
@@ -97,6 +105,8 @@ header, menus, and model-change listener.
   handling.
 - `setCurrencyScale()` changes the displayed earnings units, and
   `showError()` displays an error message.
+- `selectRowInTable()` finds the selected tree company's row by name and
+  selects its visible table row, accounting for table sorting.
 - The currency cell renderer's `setValue()` formats each displayed numeric
   value using the active scale.
 
